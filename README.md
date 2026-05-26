@@ -102,7 +102,7 @@ curl -X POST http://localhost:8081/shorten-url \
 **Resposta:**
 ```json
 {
-  "shortUrl": "http://localhost:8081/aB3xK9"
+  "url": "http://localhost:8081/aB3xK9"
 }
 ```
 

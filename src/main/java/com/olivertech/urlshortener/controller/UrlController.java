@@ -2,10 +2,8 @@ package com.olivertech.urlshortener.controller;
 
 import com.olivertech.urlshortener.dto.ShortenUrlRequest;
 import com.olivertech.urlshortener.dto.ShortenUrlResponse;
-import com.olivertech.urlshortener.repository.UrlRepository;
 import com.olivertech.urlshortener.service.Shortener;
 import jakarta.servlet.http.HttpServletRequest;
-
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,11 +15,9 @@ import java.net.URI;
 public class UrlController {
 
     private final Shortener shortenerService;
-    private final UrlRepository urlRepository;
 
-    public UrlController(Shortener shortenerService, UrlRepository urlRepository) {
+    public UrlController(Shortener shortenerService) {
         this.shortenerService = shortenerService;
-        this.urlRepository = urlRepository;
     }
 
     @PostMapping(value = "/shorten-url")
@@ -33,16 +29,10 @@ public class UrlController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Void> redirect(@PathVariable("id") String id){
-        var url = urlRepository.findById(id);
-
-        if(url.isEmpty()){
-            return ResponseEntity.notFound().build();
-        }
-
+    public ResponseEntity<Void> redirect(@PathVariable("id") String id) {
+        String fullUrl = shortenerService.redirectUrl(id);
         HttpHeaders headers = new HttpHeaders();
-        headers.setLocation(URI.create(url.get().getFullUrl()));
-
+        headers.setLocation(URI.create(fullUrl));
         return ResponseEntity.status(HttpStatus.FOUND).headers(headers).build();
     }
 }
